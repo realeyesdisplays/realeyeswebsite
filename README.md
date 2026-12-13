@@ -40,6 +40,8 @@ The footer currently links to the existing RealEyes Passive Signage privacy poli
 
 ## Deployment
 
+For production, set `PC_SETUP_URL` to the password-protected Dropbox folder viewing link in the build environment or the ignored `.env.production.local`. Keep the password separate. With `PUBLIC_SITE_ENV=production`, the build adds the temporary `/pcsetup` redirect to `dist/.htaccess`. Without the link the route is omitted. Check that the rule is present before replacing the live file.
+
 GitHub Actions verifies every push to `main`. The final Hostinger deployment step can be connected after the Hostinger destination and authentication method are confirmed. The expected settings are:
 
 - Install: `pnpm install --frozen-lockfile`
