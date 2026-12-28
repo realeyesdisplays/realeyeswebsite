@@ -1,3 +1,10 @@
 # SVGO and css-select still require css-what 7. Remove when both accept 8.1+.
 overrides:
   'css-what@7': '8.1.0'
+  # Remove when upstream ranges accept patched versions.
+  'domutils@3': '4.1.2'
+  'semver@>=7 <7.8.6': '7.8.6'
+
+# css-select still expects the isTag export removed in domutils 4.
+patchedDependencies:
+  'domutils@4.1.2': 'patches/domutils@4.1.2.patch'
